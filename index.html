@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Sayangku 💖</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffd6ec, #ffc0e6, #ffb3d9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #d63384;
+    position: relative;
+}
+
+/* Container */
+.container {
+    padding: 30px;
+    max-width: 600px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Title */
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+/* Paragraph */
+p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Button */
+button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: #ff1493;
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* Countdown */
+#countdown {
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 10px;
+    font-size: 0.9em;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Falling hearts */
+.falling-heart {
+    position: fixed;
+    top: -10px;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Click hearts */
+.click-heart {
+    position: absolute;
+    color: #ff1493;
+    font-size: 20px;
+    animation: pop 1s ease-out forwards;
+}
+
+@keyframes pop {
+    0% {opacity: 1; transform: scale(1);}
+    100% {opacity: 0; transform: scale(2) translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine Sayangku 💖</h1>
+
+    <p>
+        Terima kasih sudah hadir di hidupku ayy. 
+        Ayy adalah alasan aku tersenyum setiap hari, 
+        I love youu sayaaangg💗💝
+    </p>
+
+    <button onclick="showLove()">Klik kalauu ayy sayaaangg akuu</button>
+
+    <div id="countdown"></div>
+</div>
+
+<footer>Dari Bima Untuk Pacarkuu Tercintaa❤️</footer>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Popup
+function showLove() {
+    alert("Aku jugaaa sayaanggg aayy banyakk banyakkk 💕");
+}
+
+// Countdown Valentine
+function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let valentine = new Date(year, 1, 14);
+
+    if (now > valentine) {
+        valentine = new Date(year + 1, 1, 14);
+    }
+
+    const diff = valentine - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        "Countdown ke 14 Februari 💘<br>" +
+        days + " Hari " + hours + " Jam " + minutes + " Menit " + seconds + " Detik";
+}
+setInterval(updateCountdown, 1000);
+
+// Falling hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("falling-heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 500);
+
+// Click hearts effect
+document.addEventListener("click", function(e) {
+    const heart = document.createElement("div");
+    heart.classList.add("click-heart");
+    heart.innerHTML = "💗";
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+});
+</script>
+
+</body>
+  </html>
